@@ -1,0 +1,39 @@
+
+name: Build GazikClient for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Pobierz kod
+        uses: actions/checkout@v4
+
+      - name: Ustaw Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instaluj zależności
+        run: npm install
+
+      - name: Buduj GazikClient
+        run: npm run dist:win
+
+      - name: Udostępnij pliki EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: GazikClient-Windows
+          path: release/*.exe
+          if-no-files-found: error
+          retention-days: 14
